@@ -102,7 +102,7 @@ The "Contacted" column is left over from the original project. It really means "
 
 ### Production schedule
 
-GitHub Actions runs 10 times a day, roughly every two hours from 7am to 2am Eastern, at irregular minutes. Cron is in UTC and the comments assume EST, so runs are an hour later in summer. Each run commits the database with `[skip ci]`, along with `data/problems.txt` if anything went wrong.
+GitHub Actions runs 10 times a day, roughly every two hours from 7am to 2am Eastern, at irregular minutes. Those are summer times. Cron is in UTC, and the comments say EST but are really EDT, so runs are an hour earlier in winter. Each run commits the database with `[skip ci]`, along with `data/problems.txt` if anything went wrong.
 
 ### External services
 
