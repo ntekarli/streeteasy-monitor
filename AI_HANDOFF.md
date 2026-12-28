@@ -1,6 +1,6 @@
 # StreetSweeper (streeteasy-monitor): AI handoff
 
-Everything a new AI assistant needs to pick up this project without earlier chat history. Written 2026-12-28 against commit `b1d6037` plus the fixes listed in section 6, which are on branch `fix/web-app-bugs`. The full source is in the appendix, so this file works even if the AI can't open the repository.
+Everything a new AI assistant needs to pick up this project without earlier chat history. Written 2026-12-28 against commit `b1d6037` plus the fixes listed in section 6. The full source is in the appendix, so this file works even if the AI can't open the repository.
 
 **Secrets are left out on purpose.** Only variable names appear here. Don't paste `.env` into a chat.
 
@@ -22,7 +22,7 @@ A personal tool that searches StreetEasy for New York rentals, emails new matche
 - **The scheduled scraper is live.** GitHub Actions is still committing new listings, most recently on 2026-12-26.
 - **The GitHub database has 349 listings**, 343 of them in East Village, priced $2,995 to $4,850.
 - **The local checkout matched GitHub on 2026-12-28** (commit `b1d6037`, 349 listings). The scraper keeps committing database updates to `main`, so run `git pull` before starting work.
-- **Last code change on `main`:** 2026-01-22. Bug fixes from 2026-12-28 are on branch `fix/web-app-bugs`, not yet merged when this was written (section 6).
+- **Last code change:** 2026-12-28, when the fixes in section 6 were merged into `main`. The scheduled scraper had not yet run with them when this was written.
 - **No evidence the web app is deployed.** The repo has instructions for it, but nothing shows a live instance.
 - **Saves have slowed** from about 25 update commits a month (Feb to Aug) to 6 each in November and December. The cause is unknown: it could be fewer listings or more blocked requests. The Actions logs would show which, and with the section 6 fixes `data/problems.txt` records every blocked run.
 
@@ -136,7 +136,7 @@ Found by reading the code.
 
 ### Fixed on 2026-12-28
 
-Each fix was tested with network calls stubbed; no real scrape or email was run. They are on branch `fix/web-app-bugs`, which was on GitHub but not merged when this was written. Check whether it has been merged since. The live scraper runs whatever is on GitHub's `main`.
+Each fix was tested with network calls stubbed; no real scrape or email was run. They were merged into `main` the same day. The live scraper runs whatever is on GitHub's `main`.
 
 - The web app now loads `.env` at startup.
 - The search form accepts 0 for price, bedrooms (studios) and bathrooms. How StreetEasy itself treats `beds:0-…` has not been checked.
@@ -218,8 +218,8 @@ There is no `CLAUDE.md` or saved assistant memory to carry over. `.github/copilo
 
 These are suggestions, not commitments the owner has made.
 
-1. Merge `fix/web-app-bugs`, if that hasn't happened yet.
-2. After merging, check `data/problems.txt` after a week or so to learn whether blocking explains the slowdown.
+1. Confirm the first scheduled run with the new code worked: no warning on its Actions page, and a database commit on `main`.
+2. Check `data/problems.txt` after a week or so to learn whether blocking explains the slowdown.
 3. Add parser tests using a saved results page. `.gitignore` excludes `tests/` and `test.*`, so change that first.
 4. Before deploying the web app, deal with items 3 to 5.
 5. Correct the outdated docs.
