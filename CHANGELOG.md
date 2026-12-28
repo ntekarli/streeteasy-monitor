@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- Web app now loads `.env` before checking `ADMIN_PASSWORD`
+- Search form accepts 0 for price, bedrooms (studios) and bathrooms
+- Login no longer redirects to other sites through `next`
+- Listing links are checked by hostname, closing a remaining open redirect
+- `scripts/test_send.py` runs without setting `PYTHONPATH`
+- Added missing `gunicorn` dependency
+- `.env.example` uses valid area and amenity names
+- Blocked, failed or unreadable scrapes are logged to `data/problems.txt` instead of reporting no new listings
+- Listings are retried on the next run if their email fails (new `emailed_at` column, added automatically)
+- Scraper problems show as a warning in GitHub Actions without failing the run
+- Stopped advertising Brotli support, which could have made results unreadable
+
 ## [2.0.0] - 2026-01-22
 
 ### Added - Web Interface & Security Improvements
